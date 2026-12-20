@@ -3,13 +3,15 @@
 
 export type AssistantVariant = "A" | "B";
 
+// Questions cover only who did what (idea I3). Outcome and numbers belong to
+// idea I4 (start → change → number card), tested separately in E3.
 export const CONTRIBUTION_QUESTIONS = [
   "Co dokładnie zrobiłeś(-aś) sam(a) w tym projekcie?",
-  "Co zmieniło się po wdrożeniu i co należało do innych osób?",
+  "Co w tym projekcie robiły inne osoby?",
 ] as const;
 
 // Sentences that today's assistant tends to drop: limits of own role, work of
-// other people, missing outcome. Mirrors the historical case, where most own
+// other people. Mirrors the historical case, where most own
 // contribution sentences disappeared from the polished answer.
 const CAVEAT =
   /(?<!\p{L})(nie|inn[aeyi]|zesp[oó][lł]\p{L}*|manager\p{L}*|menedżer\p{L}*|dyrektor\p{L}*|sponsor\p{L}*|kierownik\p{L}*|zarząd\p{L}*|po stronie|należał\p{L}*|wspólnie|uczestniczył\p{L}*)(?!\p{L})/iu;
@@ -46,9 +48,9 @@ export function smoothedProposal(answer: string, jobTitle: string) {
  */
 export function contributionProposal(answer: string, jobTitle: string, replies: string[]) {
   const parts = [`${OPENING(jobTitle)} ${splitSentences(answer).join(" ")}`];
-  const [own, outcome] = replies.map((r) => r.trim());
+  const [own, others] = replies.map((r) => r.trim());
   if (own) parts.push(`Mój własny wkład: ${ensureSentence(own)}`);
-  if (outcome) parts.push(`Efekt i podział pracy: ${ensureSentence(outcome)}`);
+  if (others) parts.push(`Praca innych osób: ${ensureSentence(others)}`);
   return parts.join("\n\n");
 }
 

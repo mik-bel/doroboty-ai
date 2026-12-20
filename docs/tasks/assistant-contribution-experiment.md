@@ -8,7 +8,7 @@ The experiment runs inside the normal application flow, not on a curated sample:
 
 - Each candidate is randomly assigned once to variant A or B and keeps it for all applications.
 - **A (control, today's assistant):** "Popraw z asystentem" returns a smoothed proposal of the candidate's answer.
-- **B (I3):** the assistant first asks two questions about own contribution and outcome; the candidate may answer or skip; the proposal keeps the candidate's words verbatim.
+- **B (I3):** the assistant first asks two questions about own contribution and other people's work (no outcome question: outcome and numbers belong to idea I4 / E3); the candidate may answer or skip; the proposal keeps the candidate's words verbatim.
 - The candidate always edits and approves the final answer. Using the assistant is optional.
 - The variant and assistant use are stored with the application but are not shown to the employer.
 - Settings has a switch: random assignment (default), force A, force B, plus a results table per variant (applications, invitations, first conversations, continued) and export.
@@ -32,3 +32,7 @@ The assistant is simulated with deterministic local text rules. No AI provider, 
 - Manual check in the in-app browser: forced B as Anna (questions, proposal, use, approval, submit; stored record correct), random mode as Marek (assignment A persisted, smoothed proposal without questions), mobile 375px without horizontal overflow, employer record shows the approved answer and no variant, settings table counts B=1. The only console error is the existing Base UI warning on the "Importuj dane" label button.
 - Note: variant A also drops own-work sentences that mention a team (e.g. "w zespole obsługi"). This mirrors the historical assistant, which removed most own-contribution sentences.
 - Not committed. Separate review pending.
+
+## Change 2026-12-20: contribution-only questions
+
+At Mikita's request the second B question no longer asks about the outcome after deployment ("Co zmieniło się po wdrożeniu…"), because outcome and numbers are idea I4, tested in E3. It now asks "Co w tym projekcie robiły inne osoby?" and the proposal block is labelled "Praca innych osób". Questions are still optional.

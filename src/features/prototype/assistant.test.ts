@@ -43,7 +43,7 @@ describe("assistant proposals", () => {
     expect(text).toContain(
       "Mój własny wkład: Sama napisałam instrukcje i przetestowałam je na 40 zgłoszeniach.",
     );
-    expect(text).not.toContain("Efekt i podział pracy");
+    expect(text).not.toContain("Praca innych osób");
   });
   it("draws both variants", () => {
     expect(randomVariant(() => 0.1)).toBe("A");
