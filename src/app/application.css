@@ -304,7 +304,7 @@
   gap: 12px;
   margin-top: 20px;
   padding: 18px;
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius);
   background: var(--pp-paper);
 }
@@ -332,7 +332,7 @@
   line-height: 1.6;
 }
 .application-assistant-panel:focus-visible {
-  outline: 2px solid var(--pp-ink);
+  outline: 2px solid var(--pp-line);
   outline-offset: 4px;
 }
 .application-assistant-panel .field {
@@ -410,7 +410,7 @@
 .project-card-view {
   margin-bottom: 24px;
   padding: 18px;
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius);
   background: var(--pp-paper);
 }

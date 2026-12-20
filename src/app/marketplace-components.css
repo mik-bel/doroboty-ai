@@ -33,7 +33,7 @@
 .pp-search-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 250px 180px;
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius-large);
   background: var(--pp-surface);
   padding: 7px;
@@ -102,7 +102,7 @@
 }
 .pp-category-tab {
   background: transparent;
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius);
   min-height: 56px;
   padding: 12px 18px;
@@ -139,7 +139,7 @@
   opacity: 0.8;
 }
 .pp-filter-panel {
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius);
   background: var(--pp-surface);
   overflow: hidden;
@@ -149,7 +149,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 20px;
-  border-bottom: 1px solid var(--pp-ink);
+  border-bottom: 1px solid var(--pp-line);
   gap: 10px;
 }
 .pp-filter-heading h2 {
@@ -212,13 +212,13 @@
   display: grid;
   grid-template-columns: 66px minmax(0, 1fr) 236px;
   background: var(--pp-surface);
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius-large);
   overflow: hidden;
   position: relative;
 }
 .pp-job-card:hover {
-  border-color: var(--pp-ink);
+  border-color: var(--pp-line);
   background: var(--pp-surface-hover);
 }
 .pp-job-main {
@@ -302,7 +302,7 @@
   background: var(--pp-surface);
 }
 .pp-job-side {
-  border-left: 1px solid var(--pp-ink);
+  border-left: 1px solid var(--pp-line);
   padding: 20px 19px 18px;
   display: flex;
   flex-direction: column;
@@ -397,7 +397,7 @@
   align-items: center;
   gap: 8px;
   padding: 5px 8px;
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius-small);
   font-size: 11px;
   background: var(--pp-surface);
@@ -422,7 +422,7 @@
   margin-right: auto;
 }
 .pp-page-button {
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius);
   min-width: 36px;
   height: 36px;
@@ -441,7 +441,7 @@
 }
 .pp-empty-state {
   text-align: center;
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius);
   background: var(--pp-surface);
   padding: 65px 25px;
@@ -451,7 +451,7 @@
   place-items: center;
   width: 63px;
   height: 63px;
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: 50%;
   background: var(--pp-fact);
   margin: 0 auto 22px;
@@ -473,7 +473,7 @@
 }
 
 .pp-dialog {
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius-large);
   padding: 0;
   color: var(--pp-ink);
@@ -490,7 +490,7 @@
   justify-content: space-between;
   gap: 20px;
   padding: 25px;
-  border-bottom: 1px solid var(--pp-ink);
+  border-bottom: 1px solid var(--pp-line);
   background: white;
 }
 .pp-dialog-heading h2 {
@@ -527,7 +527,7 @@
   bottom: 0;
   padding: 15px 24px max(15px, env(safe-area-inset-bottom));
   background: white;
-  border-top: 1px solid var(--pp-ink);
+  border-top: 1px solid var(--pp-line);
 }
 @media (max-width: 1100px) {
   .pp-category-tab {
@@ -747,7 +747,7 @@
   .pp-job-side {
     grid-column: 1/-1;
     border-left: 0;
-    border-top: 1px solid var(--pp-ink);
+    border-top: 1px solid var(--pp-line);
     padding: 13px 15px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -855,7 +855,7 @@
 }
 .pp-filter-group input[type="checkbox"]:checked {
   background: var(--pp-ink);
-  border-color: var(--pp-ink);
+  border-color: var(--pp-line);
 }
 .pp-filter-group input[type="checkbox"]:checked:after {
   content: "";
