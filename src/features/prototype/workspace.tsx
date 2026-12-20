@@ -10,7 +10,19 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { JobCard } from "@/features/jobs/job-card";
 import { ApplicationOfferPreview } from "@/features/jobs/application-offer-preview";
 import { usePrototype } from "./store";
-import { currentPerson, publishedJobs, stageLabels, MIN_APPLICATION_ANSWER_LENGTH } from "./model";
+import {
+  currentPerson,
+  effectiveVariant,
+  publishedJobs,
+  stageLabels,
+  MIN_APPLICATION_ANSWER_LENGTH,
+  type AssistantInput,
+  type ProjectCardInput,
+} from "./model";
+import { emptyCard } from "./card";
+import { ProjectCardForm } from "./project-card";
+import { randomVariant } from "./assistant";
+import { AnswerAssistant } from "./answer-assistant";
 import { PageTitle, Empty, NotFound, Notice } from "./shell";
 import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
@@ -247,6 +259,19 @@ export function ApplyPage() {
   const submittedOnce = useRef(false);
   const [submitted, setSubmitted] = useState(false);
   const [confettiOrigin, setConfettiOrigin] = useState<ConfettiOrigin | null>(null);
+  const [assistantLog, setAssistantLog] = useState<AssistantInput>({
+    used: false,
+    questions: [],
+    proposalUsed: false,
+    answerBeforeAssistant: "",
+  });
+  const shown = effectiveVariant(state, person.id);
+  const cardOn = state.experiment?.cardEnabled === true;
+  const [card, setCard] = useState<ProjectCardInput>(emptyCard);
+  // Experiment E1: assign a random assistant variant once per candidate.
+  useEffect(() => {
+    if (!shown) run({ type: "assign_variant", variant: randomVariant() });
+  }, [shown, run]);
   useEffect(() => {
     if (!submitted) return;
     const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900;
@@ -281,7 +306,18 @@ export function ApplyPage() {
       document.getElementById("application-consent")?.focus();
       return;
     }
-    if (run({ type: "submit", jobId: job!.id, notes, generated, answer, consent })) {
+    if (
+      run({
+        type: "submit",
+        jobId: job!.id,
+        notes,
+        generated,
+        answer,
+        consent,
+        assistant: assistantLog,
+        card: cardOn ? card : undefined,
+      })
+    ) {
       submittedOnce.current = true;
       setSubmitted(true);
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -351,7 +387,22 @@ export function ApplyPage() {
                 ? `Odpowiedź jest za krótka. Wpisz co najmniej ${MIN_APPLICATION_ANSWER_LENGTH} znaków (obecnie: ${answerLength}).`
                 : `Minimum ${MIN_APPLICATION_ANSWER_LENGTH} znaków. Obecnie: ${answerLength}.`}
             </p>
+            {shown && (
+              <AnswerAssistant
+                variant={shown.variant}
+                jobTitle={job.title}
+                answer={answer}
+                disabled={submitted}
+                log={assistantLog}
+                onLog={setAssistantLog}
+                onUse={(proposal) => {
+                  setAnswer(proposal);
+                  setConsent(false);
+                }}
+              />
+            )}
           </section>
+          {cardOn && <ProjectCardForm value={card} disabled={submitted} onChange={setCard} />}
           <div className="application-form-section application-submit">
             <label className="application-consent">
               <Checkbox

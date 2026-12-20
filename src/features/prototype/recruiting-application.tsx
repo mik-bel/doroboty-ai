@@ -2,7 +2,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ApplicationRecord } from "./application-record";
-import { nextStages, stageLabels, type Application } from "./model";
+import { cardKeys, nextStages, stageLabels, type Application } from "./model";
+import { VERDICT_LABELS } from "./card";
 import { usePrototype } from "./store";
 
 export function RecruitingApplication({ application }: { application: Application }) {
@@ -58,6 +59,26 @@ export function RecruitingApplication({ application }: { application: Applicatio
           )
         }
       >
+        {application.card && (
+          <fieldset className="experiment-modes card-verdict">
+            <legend>Czy Twoim zdaniem to rozwiązanie działało w prawdziwej pracy?</legend>
+            {cardKeys.map((key) => (
+              <label key={key}>
+                <input
+                  type="radio"
+                  name="card-verdict"
+                  value={key}
+                  checked={application.card?.verdict === key}
+                  onChange={() => {
+                    if (run({ type: "card_verdict", applicationId: application.id, verdict: key }))
+                      setAnnouncement(`Zapisano ocenę: ${VERDICT_LABELS[key]}.`);
+                  }}
+                />
+                {VERDICT_LABELS[key]}
+              </label>
+            ))}
+          </fieldset>
+        )}
         {availableStages.length > 0 ? (
           <>
             <h3>

@@ -1,0 +1,95 @@
+{
+  "note": "E1 rev 3, P1: ta sama osoba w dwóch wersjach (tekst po dzisiejszym asystencie wobec tekstu z pytaniami asystenta). Dane syntetyczne, fikcyjne osoby; klucz wkładu nie jest w tym pliku.",
+  "pairs": [
+    {
+      "id": "p1-apply-01",
+      "category": "apply",
+      "seniority": "senior",
+      "profile": "Senior, 6 lat w operacjach obsługi klienta, ostatnie 2 lata w projektach z użyciem AI. Preferuje pracę zdalną.",
+      "portfolio": "Opis zmiany procesu obsługi zgłoszeń z użyciem AI. Publiczny opis nie zawiera danych liczbowych.",
+      "answerPlain": "W dotychczasowych projektach rozwijałem umiejętności potrzebne do wdrożeń AI, w tym w obszarze: obsługa zgłoszeń klientów. Uczestniczyłem w pracach nad szablonami odpowiedzi dla konsultantów. Uwzględniałem potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu.",
+      "answerQuestions": "Sam przygotowałem nowe szablony odpowiedzi na najczęstsze zgłoszenia i wprowadziłem je w jednym zespole. Po miesiącu sprawdziłem, ile zgłoszeń wraca do ponownego rozpatrzenia: było ich mniej. Narzędzie i analitykę zapewnił inny zespół.",
+      "personId": "syn-001"
+    },
+    {
+      "id": "p1-apply-02",
+      "category": "apply",
+      "seniority": "senior",
+      "profile": "Senior, 6 lat w operacjach obsługi klienta, ostatnie 2 lata w projektach z użyciem AI. Preferuje pracę zdalną.",
+      "portfolio": "Opis zmiany procesu obsługi zgłoszeń z użyciem AI. Publiczny opis nie zawiera danych liczbowych.",
+      "answerPlain": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik w obszarze: obsługa zgłoszeń klientów. Uczestniczyłem w pracach nad zbieraniem przykładów trudnych zgłoszeń. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Potrafię współpracować z osobami technicznymi i biznesowymi. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu.",
+      "answerQuestions": "Zebrałem przykłady trudnych zgłoszeń i opisałem je dla zespołu szkoleń. O tym, czy i jak je wykorzystać, decydował kierownik. Nie sprawdzaliśmy później efektu.",
+      "personId": "syn-002"
+    },
+    {
+      "id": "p1-apply-03",
+      "category": "apply",
+      "seniority": "senior",
+      "profile": "Senior, 6 lat w operacjach obsługi klienta, ostatnie 2 lata w projektach z użyciem AI. Preferuje pracę zdalną.",
+      "portfolio": "Opis zmiany procesu obsługi zgłoszeń z użyciem AI. Publiczny opis nie zawiera danych liczbowych.",
+      "answerPlain": "Mam doświadczenie w projektach AI w obszarze: obsługa zgłoszeń klientów. Uczestniczyłem w pracach nad warsztatami o obsłudze zgłoszeń. Cenię jasny podział zadań i dobrą komunikację z zespołem. Interesuje mnie dalszy rozwój i praca przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Chętnie opowiem o szczegółach na rozmowie.",
+      "answerQuestions": "Zapisywałem uwagi z warsztatów o obsłudze zgłoszeń. Projektem i decyzjami zajmował się zespół kierownika. Nie wiem, jakie były później efekty.",
+      "personId": "syn-003"
+    },
+    {
+      "id": "p1-build-04",
+      "category": "build",
+      "seniority": "senior",
+      "profile": "Senior, 7 lat jako programista backend, ostatnie 2 lata systemy z modelami językowymi. Preferuje pracę zdalną.",
+      "portfolio": "Opis modułu wyszukiwania dokumentów. Repozytorium prywatne, publiczny jest tylko opis architektury.",
+      "answerPlain": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik w obszarze: wyszukiwanie dokumentów w firmie. Uczestniczyłem w pracach nad dzieleniem dokumentów na fragmenty. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Potrafię współpracować z osobami technicznymi i biznesowymi. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu.",
+      "answerQuestions": "Sam napisałem moduł, który dzieli dokumenty na fragmenty, i porównałem go z poprzednią wersją na stu pytaniach od użytkowników. Odsetek trafnych wyników wzrósł z 58 do 71 procent. Interfejs robił zespół frontendu.",
+      "personId": "syn-008"
+    },
+    {
+      "id": "p1-build-05",
+      "category": "build",
+      "seniority": "senior",
+      "profile": "Senior, 7 lat jako programista backend, ostatnie 2 lata systemy z modelami językowymi. Preferuje pracę zdalną.",
+      "portfolio": "Opis modułu wyszukiwania dokumentów. Repozytorium prywatne, publiczny jest tylko opis architektury.",
+      "answerPlain": "Mam doświadczenie w projektach AI w obszarze: wyszukiwanie dokumentów w firmie. Uczestniczyłem w pracach nad czyszczeniem dokumentów przed indeksowaniem. Cenię jasny podział zadań i dobrą komunikację z zespołem. Interesuje mnie dalszy rozwój i praca przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Chętnie opowiem o szczegółach na rozmowie.",
+      "answerQuestions": "Napisałem skrypt, który czyści dokumenty przed indeksowaniem, i sprawdziłem ręcznie kilkadziesiąt zapytań. Wyboru modelu i interfejsu nie robiłem. Nie porównywaliśmy wyników z wcześniejszym wyszukiwaniem.",
+      "personId": "syn-009"
+    },
+    {
+      "id": "p1-build-06",
+      "category": "build",
+      "seniority": "senior",
+      "profile": "Senior, 7 lat jako programista backend, ostatnie 2 lata systemy z modelami językowymi. Preferuje pracę zdalną.",
+      "portfolio": "Opis modułu wyszukiwania dokumentów. Repozytorium prywatne, publiczny jest tylko opis architektury.",
+      "answerPlain": "W dotychczasowych projektach rozwijałem umiejętności potrzebne do wdrożeń AI, w tym w obszarze: wyszukiwanie dokumentów w firmie. Uczestniczyłem w pracach nad wyszukiwaniem dokumentów. Uwzględniałem potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu.",
+      "answerQuestions": "Brałem udział w spotkaniach o wyszukiwaniu i przygotowałem notatki z decyzji zespołu. Kod pisali inżynierowie. Nie sprawdzałem, jak rozwiązanie działa.",
+      "personId": "syn-010"
+    },
+    {
+      "id": "p1-lead-07",
+      "category": "lead",
+      "seniority": "senior",
+      "profile": "Lead, 10 lat w zarządzaniu projektami, ostatnie 3 lata wdrożenia AI w średnich firmach.",
+      "portfolio": "Opis planu wdrożenia i kryteriów zatrzymania. Dane firmy są poufne.",
+      "answerPlain": "Mam doświadczenie w projektach AI w obszarze: wdrożenie asystenta AI w kilku działach. Uczestniczyłem w pracach nad zakresem pierwszego wdrożenia. Cenię jasny podział zadań i dobrą komunikację z zespołem. Interesuje mnie dalszy rozwój i praca przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Chętnie opowiem o szczegółach na rozmowie.",
+      "answerQuestions": "Sam zdecydowałem, że wdrożenie zaczniemy w jednym dziale, i ustaliłem ze sponsorem, kiedy je zatrzymamy. Po dwóch miesiącach zespół zmierzył użycie i na tej podstawie rozszerzyliśmy wdrożenie na drugi dział. Budżet zatwierdzał zarząd.",
+      "personId": "syn-015"
+    },
+    {
+      "id": "p1-lead-08",
+      "category": "lead",
+      "seniority": "senior",
+      "profile": "Lead, 10 lat w zarządzaniu projektami, ostatnie 3 lata wdrożenia AI w średnich firmach.",
+      "portfolio": "Opis planu wdrożenia i kryteriów zatrzymania. Dane firmy są poufne.",
+      "answerPlain": "W dotychczasowych projektach rozwijałem umiejętności potrzebne do wdrożeń AI, w tym w obszarze: wdrożenie asystenta AI w kilku działach. Uczestniczyłem w pracach nad harmonogramem wdrożenia. Uwzględniałem potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu.",
+      "answerQuestions": "Opracowałem harmonogram wdrożenia i prowadziłem cotygodniowe spotkania statusowe. Zakres i budżet ustalali sponsor i zarząd. Po wdrożeniu nie zbieraliśmy danych o użyciu.",
+      "personId": "syn-016"
+    },
+    {
+      "id": "p1-lead-09",
+      "category": "lead",
+      "seniority": "senior",
+      "profile": "Lead, 10 lat w zarządzaniu projektami, ostatnie 3 lata wdrożenia AI w średnich firmach.",
+      "portfolio": "Opis planu wdrożenia i kryteriów zatrzymania. Dane firmy są poufne.",
+      "answerPlain": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik w obszarze: wdrożenie asystenta AI w kilku działach. Uczestniczyłem w pracach nad pomysłami zebranymi po warsztatach. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Potrafię współpracować z osobami technicznymi i biznesowymi. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu.",
+      "answerQuestions": "Przygotowałem listę pomysłów po warsztatach i zebrałem ją w jednym dokumencie. Decyzje o wdrożeniu podejmował sponsor. Nie wiem, co z tego wdrożono.",
+      "personId": "syn-017"
+    }
+  ]
+}

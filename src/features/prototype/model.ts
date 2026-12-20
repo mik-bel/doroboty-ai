@@ -104,6 +104,38 @@ export const nextStages: Record<Stage, Stage[]> = {
   withdrawn: [],
   hired: [],
 };
+export const assistantVariants = ["A", "B"] as const;
+const variantSchema = z.enum(assistantVariants);
+export const experimentModes = ["random", "A", "B"] as const;
+const experimentSchema = z.object({
+  mode: z.enum(experimentModes),
+  assignments: z.array(z.object({ candidateId: id, variant: variantSchema })).max(100),
+  cardEnabled: z.boolean().optional(),
+});
+// Experiment E3 (idea I4): project card filled by the candidate.
+const cardText = z.string().trim().max(2000);
+export const cardKeys = ["used", "demo", "unknown"] as const;
+export const projectCardInputSchema = z.object({
+  before: cardText,
+  change: cardText,
+  result: cardText,
+  inUse: z.enum(cardKeys).nullable(),
+});
+const projectCardSchema = projectCardInputSchema.extend({
+  verdict: z.enum(cardKeys).nullable(),
+});
+export type ProjectCardInput = z.infer<typeof projectCardInputSchema>;
+export const assistantInputSchema = z.object({
+  used: z.boolean(),
+  questions: z.array(z.object({ question: shortText, answer: text })).max(5),
+  proposalUsed: z.boolean(),
+  answerBeforeAssistant: text,
+});
+const assistantRecordSchema = assistantInputSchema.extend({
+  variant: variantSchema,
+  forced: z.boolean(),
+});
+export type AssistantInput = z.infer<typeof assistantInputSchema>;
 const applicationSchema = z.object({
   id,
   candidateId: id,
@@ -118,6 +150,8 @@ const applicationSchema = z.object({
   score: z.number().int().min(0).max(100),
   summary: text,
   stage: z.enum(stages),
+  assistant: assistantRecordSchema.optional(),
+  card: projectCardSchema.optional(),
   events: z
     .array(z.object({ stage: z.enum(stages), at: z.iso.datetime(), note: text }))
     .min(1)
@@ -140,6 +174,7 @@ export const stateSchema = z
     applications: z.array(applicationSchema).max(2000),
     saved: z.array(z.object({ candidateId: id, jobId: id })).max(5000),
     drafts: z.array(draftSchema).max(1000),
+    experiment: experimentSchema.optional(),
   })
   .superRefine((s, ctx) => {
     const problem = (message: string) => ctx.addIssue({ code: "custom", message });
@@ -184,6 +219,9 @@ export const stateSchema = z
         if (after.at < before.at) problem("Invalid event order");
       }
     }
+    const assigned = s.experiment?.assignments.map((x) => x.candidateId) ?? [];
+    if (new Set(assigned).size !== assigned.length || assigned.some((x) => !candidates.has(x)))
+      problem("Invalid experiment assignment");
     for (const list of [s.saved, s.drafts]) {
       const pairs = new Set<string>();
       for (const item of list) {
@@ -209,7 +247,13 @@ export type Action =
       generated: string;
       answer: string;
       consent: boolean;
+      assistant?: AssistantInput;
+      card?: ProjectCardInput;
     }
+  | { type: "card_enabled"; enabled: boolean }
+  | { type: "card_verdict"; applicationId: string; verdict: (typeof cardKeys)[number] }
+  | { type: "experiment_mode"; mode: (typeof experimentModes)[number] }
+  | { type: "assign_variant"; variant: (typeof assistantVariants)[number] }
   | { type: "stage"; applicationId: string; stage: Stage; note: string }
   | { type: "withdraw"; applicationId: string }
   | { type: "publish"; job: z.infer<typeof jobSchema> }
@@ -251,6 +295,13 @@ export function publishedJobs(state: State): JobWithCompany[] {
     .filter((x) => x.publicationStatus === "published")
     .map((job) => ({ ...job, company: state.companies.find((x) => x.id === job.companyId)! }))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+/** Variant shown to a candidate: the forced mode, else their random assignment. */
+export function effectiveVariant(state: State, candidateId: string) {
+  const mode = state.experiment?.mode ?? "random";
+  if (mode !== "random") return { variant: mode, forced: true };
+  const assigned = state.experiment?.assignments.find((x) => x.candidateId === candidateId);
+  return assigned ? { variant: assigned.variant, forced: false } : null;
 }
 export function currentPerson(state: State) {
   return state.people.find((x) => x.id === state.activePersonId);
@@ -298,6 +349,10 @@ export function transition(
     if (!action.consent) fail("Zatwierdź treść i zgodę na przesłanie aplikacji.");
     if (s.applications.some((x) => x.candidateId === p.id && x.jobId === job.id))
       fail("Aplikacja na tę ofertę została już wysłana.");
+    const shown = effectiveVariant(s, p.id);
+    if (action.assistant && !shown) fail("Brak przydziału wariantu asystenta.");
+    const cardOn = s.experiment?.cardEnabled === true;
+    if (action.card && !cardOn) fail("Karta projektu jest wyłączona.");
     s.applications.push(
       applicationSchema.parse({
         id: newId,
@@ -313,6 +368,27 @@ export function transition(
         score: p.exampleScore,
         summary: p.exampleSummary,
         stage: "submitted",
+        assistant: shown
+          ? {
+              ...assistantInputSchema.parse(
+                action.assistant ?? {
+                  used: false,
+                  questions: [],
+                  proposalUsed: false,
+                  answerBeforeAssistant: "",
+                },
+              ),
+              ...shown,
+            }
+          : undefined,
+        card: cardOn
+          ? {
+              ...projectCardInputSchema.parse(
+                action.card ?? { before: "", change: "", result: "", inUse: null },
+              ),
+              verdict: null,
+            }
+          : undefined,
         events: [{ stage: "submitted", at: now, note: "" }],
       }),
     );
@@ -344,6 +420,24 @@ export function transition(
       if (s.jobs[index].companyId !== p.companyId) fail("Nie można zmienić tej oferty.");
       s.jobs[index] = job;
     } else s.jobs.unshift(job);
+  } else if (action.type === "experiment_mode") {
+    s.experiment = { ...(s.experiment ?? { assignments: [] }), mode: action.mode };
+  } else if (action.type === "card_enabled") {
+    s.experiment = {
+      ...(s.experiment ?? { mode: "random", assignments: [] }),
+      cardEnabled: action.enabled,
+    };
+  } else if (action.type === "card_verdict") {
+    const p = employer();
+    const application = s.applications.find((x) => x.id === action.applicationId);
+    if (!application?.card || application.companyId !== p.companyId)
+      fail("Nie można ocenić tej karty.");
+    application!.card!.verdict = action.verdict;
+  } else if (action.type === "assign_variant") {
+    const p = candidate();
+    const experiment = (s.experiment ??= { mode: "random", assignments: [] });
+    if (!experiment.assignments.some((x) => x.candidateId === p.id))
+      experiment.assignments.push({ candidateId: p.id, variant: action.variant });
   } else if (action.type === "company") {
     const p = employer();
     Object.assign(
