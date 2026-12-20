@@ -394,3 +394,44 @@
 .application-answer .application-assistant textarea {
   min-height: 96px;
 }
+.project-card-form {
+  display: grid;
+  gap: 16px;
+}
+.project-card-form .field {
+  display: grid;
+  gap: 4px;
+}
+.project-card-form textarea {
+  min-height: 84px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.project-card-view {
+  margin-bottom: 24px;
+  padding: 18px;
+  border: 1px solid var(--pp-ink);
+  border-radius: var(--pp-radius);
+  background: var(--pp-paper);
+}
+.project-card-view h3 {
+  margin-bottom: 12px;
+}
+.project-card-view dl {
+  display: grid;
+  gap: 14px;
+}
+.project-card-view dt {
+  font-size: 13px;
+  color: var(--pp-muted);
+}
+.project-card-view dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.card-verdict {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}

@@ -110,7 +110,21 @@ export const experimentModes = ["random", "A", "B"] as const;
 const experimentSchema = z.object({
   mode: z.enum(experimentModes),
   assignments: z.array(z.object({ candidateId: id, variant: variantSchema })).max(100),
+  cardEnabled: z.boolean().optional(),
 });
+// Experiment E3 (idea I4): project card filled by the candidate.
+const cardText = z.string().trim().max(2000);
+export const cardKeys = ["used", "demo", "unknown"] as const;
+export const projectCardInputSchema = z.object({
+  before: cardText,
+  change: cardText,
+  result: cardText,
+  inUse: z.enum(cardKeys).nullable(),
+});
+const projectCardSchema = projectCardInputSchema.extend({
+  verdict: z.enum(cardKeys).nullable(),
+});
+export type ProjectCardInput = z.infer<typeof projectCardInputSchema>;
 export const assistantInputSchema = z.object({
   used: z.boolean(),
   questions: z.array(z.object({ question: shortText, answer: text })).max(5),
@@ -137,6 +151,7 @@ const applicationSchema = z.object({
   summary: text,
   stage: z.enum(stages),
   assistant: assistantRecordSchema.optional(),
+  card: projectCardSchema.optional(),
   events: z
     .array(z.object({ stage: z.enum(stages), at: z.iso.datetime(), note: text }))
     .min(1)
@@ -233,7 +248,10 @@ export type Action =
       answer: string;
       consent: boolean;
       assistant?: AssistantInput;
+      card?: ProjectCardInput;
     }
+  | { type: "card_enabled"; enabled: boolean }
+  | { type: "card_verdict"; applicationId: string; verdict: (typeof cardKeys)[number] }
   | { type: "experiment_mode"; mode: (typeof experimentModes)[number] }
   | { type: "assign_variant"; variant: (typeof assistantVariants)[number] }
   | { type: "stage"; applicationId: string; stage: Stage; note: string }
@@ -333,6 +351,8 @@ export function transition(
       fail("Aplikacja na tę ofertę została już wysłana.");
     const shown = effectiveVariant(s, p.id);
     if (action.assistant && !shown) fail("Brak przydziału wariantu asystenta.");
+    const cardOn = s.experiment?.cardEnabled === true;
+    if (action.card && !cardOn) fail("Karta projektu jest wyłączona.");
     s.applications.push(
       applicationSchema.parse({
         id: newId,
@@ -359,6 +379,14 @@ export function transition(
                 },
               ),
               ...shown,
+            }
+          : undefined,
+        card: cardOn
+          ? {
+              ...projectCardInputSchema.parse(
+                action.card ?? { before: "", change: "", result: "", inUse: null },
+              ),
+              verdict: null,
             }
           : undefined,
         events: [{ stage: "submitted", at: now, note: "" }],
@@ -393,7 +421,18 @@ export function transition(
       s.jobs[index] = job;
     } else s.jobs.unshift(job);
   } else if (action.type === "experiment_mode") {
-    s.experiment = { mode: action.mode, assignments: s.experiment?.assignments ?? [] };
+    s.experiment = { ...(s.experiment ?? { assignments: [] }), mode: action.mode };
+  } else if (action.type === "card_enabled") {
+    s.experiment = {
+      ...(s.experiment ?? { mode: "random", assignments: [] }),
+      cardEnabled: action.enabled,
+    };
+  } else if (action.type === "card_verdict") {
+    const p = employer();
+    const application = s.applications.find((x) => x.id === action.applicationId);
+    if (!application?.card || application.companyId !== p.companyId)
+      fail("Nie można ocenić tej karty.");
+    application!.card!.verdict = action.verdict;
   } else if (action.type === "assign_variant") {
     const p = candidate();
     const experiment = (s.experiment ??= { mode: "random", assignments: [] });

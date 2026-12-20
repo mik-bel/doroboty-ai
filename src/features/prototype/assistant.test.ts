@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { contributionProposal, randomVariant, smoothedProposal } from "./assistant";
 import { effectiveVariant, initialState, stateSchema, transition, type State } from "./model";
-import { experimentResults } from "./settings";
+import { cardResults, experimentResults } from "./settings";
+import { hasNumber } from "./card";
 
 const time = "2026-12-20T10:00:00.000Z";
 const raw =
@@ -79,5 +80,58 @@ describe("experiment state", () => {
   });
   it("rejects assistant data without an assignment", () => {
     expect(() => submit(candidate())).toThrow("Brak przydziału");
+  });
+});
+
+describe("experiment E3: project card", () => {
+  const card = {
+    before: "Przegląd umowy trwał 40 minut.",
+    change: "Analityk zaczyna od listy oznaczonych klauzul.",
+    result: "Po 2 miesiącach 15 minut.",
+    inUse: "used" as const,
+  };
+  function submitWithCard(state: State) {
+    return transition(
+      state,
+      {
+        type: "submit",
+        jobId: state.jobs[0].id,
+        notes: "",
+        generated: "",
+        answer: "Approved application with sufficient context.",
+        consent: true,
+        card,
+      },
+      time,
+      "application-anna",
+    );
+  }
+  it("rejects a card while the experiment is off", () => {
+    expect(() => submitWithCard(candidate())).toThrow("wyłączona");
+  });
+  it("stores the card and lets only the company employer judge it", () => {
+    let s = transition(candidate(), { type: "card_enabled", enabled: true });
+    s = submitWithCard(s);
+    expect(s.applications.at(-1)!.card).toMatchObject({ result: card.result, verdict: null });
+    const verdict = {
+      type: "card_verdict" as const,
+      applicationId: "application-anna",
+      verdict: "used" as const,
+    };
+    expect(() => transition(s, verdict)).toThrow("pracodawcy");
+    const job = s.jobs[0];
+    const owner = s.people.find((p) => p.role === "employer" && p.companyId === job.companyId)!;
+    s = transition(transition(s, { type: "select_person", id: owner.id }), verdict);
+    expect(cardResults(s)).toMatchObject({
+      shown: 1,
+      allFields: 1,
+      withNumber: 1,
+      comparable: 1,
+      correct: 1,
+    });
+  });
+  it("counts results with a number", () => {
+    expect(hasNumber("czas spadł o połowę")).toBe(false);
+    expect(hasNumber("z 40 do 15 minut")).toBe(true);
   });
 });

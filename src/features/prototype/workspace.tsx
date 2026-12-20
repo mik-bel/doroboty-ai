@@ -17,7 +17,10 @@ import {
   stageLabels,
   MIN_APPLICATION_ANSWER_LENGTH,
   type AssistantInput,
+  type ProjectCardInput,
 } from "./model";
+import { emptyCard } from "./card";
+import { ProjectCardForm } from "./project-card";
 import { randomVariant } from "./assistant";
 import { AnswerAssistant } from "./answer-assistant";
 import { PageTitle, Empty, NotFound, Notice } from "./shell";
@@ -263,6 +266,8 @@ export function ApplyPage() {
     answerBeforeAssistant: "",
   });
   const shown = effectiveVariant(state, person.id);
+  const cardOn = state.experiment?.cardEnabled === true;
+  const [card, setCard] = useState<ProjectCardInput>(emptyCard);
   // Experiment E1: assign a random assistant variant once per candidate.
   useEffect(() => {
     if (!shown) run({ type: "assign_variant", variant: randomVariant() });
@@ -310,6 +315,7 @@ export function ApplyPage() {
         answer,
         consent,
         assistant: assistantLog,
+        card: cardOn ? card : undefined,
       })
     ) {
       submittedOnce.current = true;
@@ -396,6 +402,7 @@ export function ApplyPage() {
               />
             )}
           </section>
+          {cardOn && <ProjectCardForm value={card} disabled={submitted} onChange={setCard} />}
           <div className="application-form-section application-submit">
             <label className="application-consent">
               <Checkbox
