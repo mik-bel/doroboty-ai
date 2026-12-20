@@ -1,21 +1,21 @@
 /* Host-owned namespaced adaptation of Poster People 1.0.0; see immutable kit provenance. */
 :root {
   color-scheme: light;
-  --pp-paper: #f4f4f0;
-  --pp-surface: #fff;
-  --pp-ink: #181818;
-  --pp-muted: #5e5a5c;
-  --pp-line: #d8d5d1;
-  --pp-action: #ff90e8;
-  --pp-action-hover: #ffacef;
-  --pp-fact: #ffe0f7;
-  --pp-yellow: #ffe45b;
-  --pp-surface-hover: #fffefa;
-  --pp-radius: 18px;
+  --pp-paper: #fbfaff;
+  --pp-surface: rgba(255, 255, 255, 0.72);
+  --pp-ink: #15122e;
+  --pp-muted: #4a4766;
+  --pp-line: rgba(91, 75, 255, 0.2);
+  --pp-action: #5b4bff;
+  --pp-action-hover: #4636e6;
+  --pp-fact: #e8e4ff;
+  --pp-yellow: #ffb38a;
+  --pp-surface-hover: rgba(255, 255, 255, 0.9);
+  --pp-radius: 24px;
   --pp-radius-small: 10px;
-  --pp-radius-large: 24px;
-  --pp-font-heading: "Geist Serif", Georgia, serif;
-  --pp-font: Arial, Helvetica, system-ui, sans-serif;
+  --pp-radius-large: 28px;
+  --pp-font-heading: "Inter Tight", system-ui, sans-serif;
+  --pp-font: "Inter Tight", system-ui, sans-serif;
 }
 
 /* Extracted from the accepted prototype. See CHANGES.md and provenance.json. */
@@ -85,7 +85,7 @@
   padding: 0 35px 0 48px;
   font-size: 14px;
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.pp-w3.pp-org/2000/svg' width='16' height='16' fill='none' stroke='%23181818' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.pp-w3.pp-org/2000/svg' width='16' height='16' fill='none' stroke='%2315122e' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 16px center;
 }

@@ -1,0 +1,31 @@
+/* DoRoboty v3 layer: loaded last. Wash background, glass surfaces, serif-italic voice.
+   Reference: 3-Projects/doroboty-ai/prototypes/landing-doroboty/v3 (styles.css). */
+body {
+  background:
+    radial-gradient(60vw 50vh at 8% -5%, rgba(228, 235, 255, 0.9), transparent 70%),
+    radial-gradient(50vw 45vh at 95% 5%, rgba(240, 232, 255, 0.85), transparent 70%),
+    radial-gradient(55vw 50vh at 85% 95%, rgba(251, 234, 241, 0.7), transparent 70%),
+    var(--gui-canvas);
+  background-attachment: fixed;
+  color: var(--gui-text);
+}
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
+h1, h2 { font-weight: 300; }
+h3 { font-weight: 500; }
+/* One serif-italic phrase per headline */
+h1 em, h2 em, .serif-em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: #4636e6; font-size: 1.07em; }
+/* Glass surface for every card-like recipe */
+.glass, [data-slot="card"], .prototype-panel, .job-card, .pp-job-card, .sidebar, .topbar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+/* Opaque overlays stay readable */
+[data-slot="dialog-content"], [data-slot="alert-dialog-content"], [data-slot="select-content"], [data-slot="popover-content"] {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 28px;
+  box-shadow: 0 12px 48px rgba(91, 75, 255, 0.16);
+}
+:focus-visible { outline: 2px solid #5b4bff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
