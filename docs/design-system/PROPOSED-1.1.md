@@ -1,5 +1,7 @@
 # Historical Poster People 1.1 proposal — superseded
 
+> **Historical direction.** This guide describes the Poster People system the app used before the v3 redesign. The current visual direction is [DoRoboty v3](V3.md). Use this file for component anatomy and APIs; ignore its colours, Geist Serif, pink and illustrations. Where it disagrees with V3.md, V3.md wins.
+
 This earlier proposal is **not an approved standalone reference release** and must not be used as active implementation guidance. Wojtek subsequently requested project documentation updates to prevent the audited mistakes. The active rules are now in [README.md](README.md), [IMPLEMENTATION.md](IMPLEMENTATION.md) and [VERIFICATION.md](VERIFICATION.md).
 
 The proposal originally grouped workspace shell, editable form, record/detail surface, ResponsivePanel, persistent save and feedback recipes. The corrected implementation distinguishes them as follows:

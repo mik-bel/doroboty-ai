@@ -1,5 +1,7 @@
 # Poster People — React host component catalog
 
+> **Historical direction.** This guide describes the Poster People system the app used before the v3 redesign. The current visual direction is [DoRoboty v3](V3.md). Use this file for component anatomy and APIs; ignore its colours, Geist Serif, pink and illustrations. Where it disagrees with V3.md, V3.md wins.
+
 This is the receiving application's component map, checked against the implemented code on November 2, 2026. Use it with the immutable [source API](agent-kit/components/API.md), [integration rules](IMPLEMENTATION.md), [record APIs](RECORDS.md) and [acceptance checklist](VERIFICATION.md). These host components implement user-requested extensions; they do not create a new v1 kit release. [STATUS.md](STATUS.md) separates implementation evidence from unresolved audit findings.
 
 ## Choose an existing owner
