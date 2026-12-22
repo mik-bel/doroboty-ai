@@ -9,55 +9,199 @@ body {
   background-attachment: fixed;
   color: var(--gui-text);
 }
-h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
-h1, h2 { font-weight: 300; }
-h3 { font-weight: 500; }
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h1,
+h2 {
+  font-weight: 300;
+}
+h3 {
+  font-weight: 500;
+}
 /* One serif-italic phrase per headline */
-h1 em, h2 em, .serif-em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: #4636e6; font-size: 1.07em; }
+h1 em,
+h2 em,
+.serif-em {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #4636e6;
+  font-size: 1.07em;
+}
 /* Glass surface for every card-like recipe */
-.glass, [data-slot="card"], .prototype-panel, .job-card, .pp-job-card, .sidebar, .topbar {
+.glass,
+[data-slot="card"],
+.prototype-panel,
+.job-card,
+.pp-job-card,
+.sidebar,
+.topbar {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 /* Opaque overlays stay readable */
-[data-slot="dialog-content"], [data-slot="alert-dialog-content"], [data-slot="select-content"], [data-slot="popover-content"] {
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"],
+[data-slot="select-content"],
+[data-slot="popover-content"] {
   background: rgba(255, 255, 255, 0.94);
   border-radius: 28px;
   box-shadow: 0 12px 48px rgba(91, 75, 255, 0.16);
 }
-:focus-visible { outline: 2px solid #5b4bff; outline-offset: 3px; }
+:focus-visible {
+  outline: 2px solid #5b4bff;
+  outline-offset: 3px;
+}
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Logo: serif italic wordmark, ".ai" in violet */
-.v3-logo { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.7rem; letter-spacing: -0.01em; color: var(--gui-text); line-height: 1; }
-.v3-logo-ai { color: #5b4bff; }
+.v3-logo {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.7rem;
+  letter-spacing: -0.01em;
+  color: var(--gui-text);
+  line-height: 1;
+}
+.v3-logo-ai {
+  color: #5b4bff;
+}
 /* Kicker and micro-labels */
-.v3-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #4636e6; }
-.v3-mono { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gui-text-muted); }
+.v3-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4636e6;
+}
+.v3-mono {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gui-text-muted);
+}
 /* No hairlines between sections: wash does the separating */
-.v3-hero { background: transparent; box-shadow: none; }
-.v3-hero .v3-kicker { margin: 0; }
-.v3-foot { background: transparent; margin-top: 48px; }
+.v3-hero {
+  background: transparent;
+  box-shadow: none;
+}
+.v3-hero .v3-kicker {
+  margin: 0;
+}
+.v3-foot {
+  background: transparent;
+  margin-top: 48px;
+}
 /* Product peek: one real listing card on the first screen, the page's one coloured form */
-.v3-hero h1 { font-weight: 300; letter-spacing: -0.035em; line-height: 0.98; font-size: clamp(2.8rem, 6.4vw, 6rem); }
-.v3-hero h1 em { font-size: 1.07em; }
+.v3-hero h1 {
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  font-size: clamp(2.8rem, 6.4vw, 6rem);
+}
+.v3-hero h1 em {
+  font-size: 1.07em;
+}
 /* Header: floating glass pill */
-header[role="banner"], body header:first-of-type { box-shadow: none; }
-.v3-header { position: sticky; top: 12px; z-index: 40; margin: 12px clamp(12px, 2.2vw, 32px) 0; border-radius: 999px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85); box-shadow: 0 12px 48px rgba(91,75,255,.1); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-
+header[role="banner"],
+body header:first-of-type {
+  box-shadow: none;
+}
+.v3-header {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  margin: 12px clamp(12px, 2.2vw, 32px) 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 48px rgba(91, 75, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
 
 /* Product peek: compact tilted glass card, like the v3 landing's ".lcard" */
-.v3-peek { display: grid; gap: 10px; align-self: end; justify-self: end; width: min(320px, 100%); padding: 22px; border-radius: 28px; color: inherit; text-decoration: none; background: rgba(255,255,255,.66); border: 1px solid rgba(255,255,255,.85); box-shadow: 0 12px 48px rgba(91,75,255,.14); backdrop-filter: blur(14px); }
-.v3-peek:hover { background: rgba(255,255,255,.9); }
-.v3-peek-title { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
-.v3-peek-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.v3-chip { padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; background: #fff; box-shadow: inset 0 0 0 1px rgba(91,75,255,.2); }
-@media (max-width: 900px) { .v3-peek { justify-self: start; } }
+.v3-peek {
+  display: grid;
+  gap: 10px;
+  align-self: end;
+  justify-self: end;
+  width: min(320px, 100%);
+  padding: 22px;
+  border-radius: 28px;
+  color: inherit;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 48px rgba(91, 75, 255, 0.14);
+  backdrop-filter: blur(14px);
+}
+.v3-peek:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+.v3-peek-title {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.v3-peek-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.v3-chip {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(91, 75, 255, 0.2);
+}
+@media (max-width: 900px) {
+  .v3-peek {
+    justify-self: start;
+  }
+}
 
 /* Untangled ring: still, top right of the hero, behind the copy */
-.v3-hero { position: relative; overflow: hidden; }
-.v3-hero > div { position: relative; z-index: 1; }
-.ring-mark { position: absolute; z-index: 0; top: -4%; right: clamp(-60px, 2vw, 40px); width: min(46vw, 560px); aspect-ratio: 1; pointer-events: none; }
-@media (max-width: 900px) { .ring-mark { top: auto; bottom: -8%; right: -18%; width: min(90vw, 420px); } }
+.v3-hero {
+  position: relative;
+  overflow: hidden;
+}
+.v3-hero > div {
+  position: relative;
+  z-index: 1;
+}
+.ring-mark {
+  position: absolute;
+  z-index: 0;
+  top: -4%;
+  right: clamp(-60px, 2vw, 40px);
+  width: min(46vw, 560px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .ring-mark {
+    top: auto;
+    bottom: -8%;
+    right: -18%;
+    width: min(90vw, 420px);
+  }
+}

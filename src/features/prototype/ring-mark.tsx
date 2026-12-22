@@ -53,7 +53,9 @@ export function RingMark({ className = "" }: { className?: string }) {
       let stroke: string | CanvasGradient = rgba(RING_STOPS[1], 0.9);
       if (typeof g.createConicGradient === "function") {
         const cg = g.createConicGradient(-Math.PI / 2, c, c);
-        RING_STOPS.forEach((col, i) => cg.addColorStop(i / (RING_STOPS.length - 1), rgba(col, 0.9)));
+        RING_STOPS.forEach((col, i) =>
+          cg.addColorStop(i / (RING_STOPS.length - 1), rgba(col, 0.9)),
+        );
         stroke = cg;
       }
       g.strokeStyle = stroke;

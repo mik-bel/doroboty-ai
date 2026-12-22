@@ -304,8 +304,13 @@ export function Shell() {
             </div>
             <div className="px-5 py-4 text-xs text-muted-foreground lg:px-8">
               <div className="mx-auto grid max-w-[1360px] gap-1 v3-mono">
-                <span>Koncepcyjne demo. Dane są przykładowe, nic nie jest zapisywane ani wysyłane.</span>
-                <span>Match Score to ocena zgodności tekstów ogłoszenia, profilu i odpowiedzi. Nie jest prawdopodobieństwem zatrudnienia ani testem umiejętności.</span>
+                <span>
+                  Koncepcyjne demo. Dane są przykładowe, nic nie jest zapisywane ani wysyłane.
+                </span>
+                <span>
+                  Match Score to ocena zgodności tekstów ogłoszenia, profilu i odpowiedzi. Nie jest
+                  prawdopodobieństwem zatrudnienia ani testem umiejętności.
+                </span>
                 <span>© {new Date().getFullYear()} DoRoboty.ai — od Superhero.tech</span>
               </div>
             </div>

@@ -63,8 +63,14 @@ export default function HomePage() {
             </div>
           </div>
           {latestJobs[0] && (
-            <Link className="v3-peek" to={`/oferty/${latestJobs[0].slug}`} aria-label={`Oferta: ${latestJobs[0].title}`}>
-              <span className="v3-mono">{latestJobs[0].company.name} · {categoryLabels[latestJobs[0].category]}</span>
+            <Link
+              className="v3-peek"
+              to={`/oferty/${latestJobs[0].slug}`}
+              aria-label={`Oferta: ${latestJobs[0].title}`}
+            >
+              <span className="v3-mono">
+                {latestJobs[0].company.name} · {categoryLabels[latestJobs[0].category]}
+              </span>
               <strong className="v3-peek-title">{latestJobs[0].title}</strong>
               <span className="v3-mono">
                 {latestJobs[0].locations.join(" / ")} · {remoteLabels[latestJobs[0].remoteStatus]}
@@ -80,9 +86,7 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-[1360px] px-5 py-16 lg:px-8 lg:py-20">
-        <p className="v3-kicker">
-          Trzy sposoby pracy z AI
-        </p>
+        <p className="v3-kicker">Trzy sposoby pracy z AI</p>
         <h2 className="mt-3 text-3xl font-semibold tracking-[var(--gui-tracking-s)] sm:text-4xl">
           Build. Apply. <em>Lead.</em>
         </h2>
@@ -109,9 +113,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1360px] px-5 py-16 lg:px-8 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="v3-kicker">
-                Aktualne role
-              </p>
+              <p className="v3-kicker">Aktualne role</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-[var(--gui-tracking-s)] sm:text-4xl">
                 Najnowsze <em>oferty</em>
               </h2>
