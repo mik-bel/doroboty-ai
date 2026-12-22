@@ -2,6 +2,14 @@ import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { JobCard } from "@/features/jobs/job-card";
+import { RingMark } from "./ring-mark";
+import { SalaryFact } from "@/features/jobs/salary-fact";
+import {
+  categoryLabels,
+  functionLabels,
+  remoteLabels,
+  seniorityLabels,
+} from "@/features/jobs/presentation";
 import { usePrototype } from "./store";
 import { publishedJobs } from "./model";
 import { cn } from "@/lib/utils";
@@ -31,6 +39,7 @@ export default function HomePage() {
   return (
     <>
       <section className="home-intro v3-hero">
+        <RingMark />
         <div className="mx-auto grid max-w-[1360px] gap-12 px-5 py-16 lg:grid-cols-[1.3fr_0.7fr] lg:px-8 lg:py-24">
           <div>
             <p className="v3-kicker">Dobra robota. Z AI w środku.</p>
@@ -54,9 +63,18 @@ export default function HomePage() {
             </div>
           </div>
           {latestJobs[0] && (
-            <div className="v3-peek" aria-label="Przykładowa oferta">
-              <JobCard job={latestJobs[0]} />
-            </div>
+            <Link className="v3-peek" to={`/oferty/${latestJobs[0].slug}`} aria-label={`Oferta: ${latestJobs[0].title}`}>
+              <span className="v3-mono">{latestJobs[0].company.name} · {categoryLabels[latestJobs[0].category]}</span>
+              <strong className="v3-peek-title">{latestJobs[0].title}</strong>
+              <span className="v3-mono">
+                {latestJobs[0].locations.join(" / ")} · {remoteLabels[latestJobs[0].remoteStatus]}
+              </span>
+              <span className="v3-peek-chips">
+                <span className="v3-chip">{functionLabels[latestJobs[0].function]}</span>
+                <span className="v3-chip">{seniorityLabels[latestJobs[0].seniority]}</span>
+              </span>
+              <SalaryFact job={latestJobs[0]} />
+            </Link>
           )}
         </div>
       </section>
