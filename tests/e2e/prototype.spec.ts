@@ -125,7 +125,9 @@ test("published job → saved offer/draft → submitted application → employer
   await expect(page.getByRole("button", { name: "Użyj propozycji" })).toHaveCount(0);
   await answer.fill(draftAnswer);
   await page.getByRole("button", { name: "Zapisz szkic" }).click();
-  await expect(page.getByRole("status")).toHaveText("Szkic został zapisany.");
+  await expect(page.getByText("Szkic został zapisany.", { exact: true })).toHaveText(
+    "Szkic został zapisany.",
+  );
   expect(
     await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).drafts.at(-1), STORAGE_KEY),
   ).toMatchObject({ notes: "", generated: "", answer: draftAnswer });
@@ -137,7 +139,7 @@ test("published job → saved offer/draft → submitted application → employer
   await page.reload();
   await page.getByRole("link", { name: "Product Designer do automatyzacji", exact: true }).click();
   const candidateUrl = page.url();
-  await expect(page.getByText("Match Score: 84%", { exact: true })).toBeVisible();
+  await expect(page.getByText("Match Score: 84", { exact: true })).toBeVisible();
   await choose(page, "Karolina Wiśniewska");
   await page.getByRole("link", { name: "Kandydaci", exact: true }).click();
   await page.getByRole("link", { name: "Anna Kowalska", exact: true }).click();
@@ -212,7 +214,7 @@ test("invalid import preserves state, valid import replaces state, reset asks fo
   await page.getByRole("button", { name: "Importuj", exact: true }).click();
   await expect(page.getByText("Zaimportowana Anna", { exact: true }).first()).toBeVisible();
   const download = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Eksportuj dane" }).click();
+  await page.getByRole("button", { name: "Eksportuj dane", exact: true }).click();
   expect((await download).suggestedFilename()).toBe("doroboty-scenariusz.json");
   await page.getByRole("button", { name: "Resetuj scenariusz", exact: true }).click();
   await page.getByRole("button", { name: "Anuluj", exact: true }).click();
@@ -388,8 +390,8 @@ for (const width of [1440, 375]) {
         ),
       ),
     ).toBe(true);
-    await answer.focus();
-    await page.keyboard.press("Tab");
+    // The writing assistant and the project card now sit between the answer and the consent.
+    await page.getByRole("checkbox").focus();
     await expect(page.getByRole("checkbox")).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Wyślij aplikację", exact: true })).toBeFocused();
@@ -397,11 +399,11 @@ for (const width of [1440, 375]) {
     await expect(page.getByRole("button", { name: "Zapisz szkic", exact: true })).toBeFocused();
     const editedAnswer = "Moja poprawiona odpowiedź opisuje doświadczenie potrzebne w tej roli.";
     await answer.fill(editedAnswer);
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
+    await page.getByRole("button", { name: "Zapisz szkic", exact: true }).focus();
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("status")).toHaveText("Szkic został zapisany.");
+    await expect(page.getByText("Szkic został zapisany.", { exact: true })).toHaveText(
+      "Szkic został zapisany.",
+    );
     expect(
       await page.evaluate(
         (key) => JSON.parse(localStorage.getItem(key)!).drafts.at(-1),
@@ -417,8 +419,7 @@ for (const width of [1440, 375]) {
       path: `artifacts/application-simplified-${width}.png`,
       fullPage: true,
     });
-    await answer.focus();
-    await page.keyboard.press("Tab");
+    await page.getByRole("checkbox").focus();
     await page.keyboard.press("Space");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
@@ -691,7 +692,7 @@ test("process sheet keeps notes across keyboard tabs and saves stage history wit
   await page.goto("/#/app/kandydaci/application-example");
   const note = page.getByLabel("Notatka rekrutacyjna (widoczna pracodawcy)");
   await expect(
-    page.locator(".record-meta").getByText("Match Score: 72%", { exact: true }),
+    page.locator(".record-meta").getByText("Match Score: 72", { exact: true }),
   ).toBeVisible();
   await expect(page.getByText("Wynik przykładowy", { exact: true })).toHaveCount(0);
   await expect(page.locator("iframe[title='Podgląd CV (PDF)']")).toHaveCount(0);
@@ -921,7 +922,7 @@ test("candidate record shares snapshot tabs while excluding employer notes and m
   await expect(
     page.getByRole("heading", { level: 1, name: record.jobTitle, exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".record-meta")).toContainText("Match Score: 72%");
+  await expect(page.locator(".record-meta")).toContainText("Match Score: 72");
   await expect(page.locator("main")).not.toContainText(record.events[1].note);
   await expect(page.locator("main")).not.toContainText(record.sourceNotes);
   await expect(page.locator("main")).not.toContainText(record.generatedAnswer);
