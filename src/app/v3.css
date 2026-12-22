@@ -205,3 +205,31 @@ body header:first-of-type {
     width: min(90vw, 420px);
   }
 }
+
+.v3-error {
+  max-width: 40rem;
+  margin: 12vh auto 0;
+  padding: 0 var(--gui-space-l);
+}
+.v3-error p {
+  color: var(--gui-text-secondary, #4a4766);
+}
+.v3-error-actions {
+  display: flex;
+  gap: var(--gui-space-m);
+  align-items: center;
+}
+.v3-error-actions button {
+  min-height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #5b4bff;
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.v3-error-actions button:hover {
+  background: #4636e6;
+}

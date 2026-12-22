@@ -305,7 +305,8 @@ export function Shell() {
             <div className="px-5 py-4 text-xs text-muted-foreground lg:px-8">
               <div className="mx-auto grid max-w-[1360px] gap-1 v3-mono">
                 <span>
-                  Koncepcyjne demo. Dane są przykładowe, nic nie jest zapisywane ani wysyłane.
+                  Koncepcyjne demo. Dane są przykładowe i zostają tylko w tej przeglądarce; nic nie
+                  jest wysyłane.
                 </span>
                 <span>
                   Match Score to ocena zgodności tekstów ogłoszenia, profilu i odpowiedzi. Nie jest
