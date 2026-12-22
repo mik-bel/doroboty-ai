@@ -8,6 +8,8 @@
 @import "./records.css";
 @import "./application.css";
 @import "./interactions.css";
+@import "./v3-fonts.css";
+@import "./v3.css";
 
 @theme inline {
   --color-background: var(--background);
@@ -124,13 +126,6 @@
   }
 }
 
-@font-face {
-  font-family: "Geist Serif";
-  src: url("../../docs/design-system/agent-kit/assets/fonts/GeistSerif-Regular.woff2")
-    format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
 :root {
   --font-timeless: "Timeless Grotesk", sans-serif;
 }

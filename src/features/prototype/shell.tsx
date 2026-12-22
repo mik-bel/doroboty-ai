@@ -15,7 +15,7 @@ import {
   Settings,
   LayoutDashboard,
 } from "lucide-react";
-import { BrandMark } from "@/features/public/brand-mark";
+import { Wordmark } from "@/features/public/brand-mark";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { currentPerson } from "./model";
 import { usePrototype } from "./store";
@@ -128,8 +128,7 @@ export function Shell() {
         <div className="app-frame">
           <div className="mobile-header">
             <Link to="/" className="brand">
-              <BrandMark />
-              DoRoboty.ai
+              <Wordmark />
             </Link>
             <Button
               aria-label={menuAt === pathname ? "Zamknij menu" : "Otwórz menu"}
@@ -149,8 +148,7 @@ export function Shell() {
             }}
           >
             <Link className="brand" to="/">
-              <BrandMark />
-              DoRoboty.ai
+              <Wordmark />
             </Link>
             <div className="workspace-label">
               <span className="workspace-avatar">{person.name[0]}</span>
@@ -206,15 +204,14 @@ export function Shell() {
         </div>
       ) : (
         <>
-          <header className="bg-background/95 shadow-[var(--gui-divider-bottom-shadow)] backdrop-blur supports-[backdrop-filter]:bg-background/80">
-            <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-5 lg:px-8">
+          <header className="v3-header">
+            <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-4 px-5 lg:px-6">
               <Link
                 className="flex items-center gap-2.5 text-base font-semibold tracking-[var(--gui-tracking-s)]"
                 to="/"
                 aria-label="DoRoboty.ai — strona główna"
               >
-                <BrandMark />
-                <span>DoRoboty.ai</span>
+                <Wordmark />
               </Link>
               <nav aria-label="Główna nawigacja" className="flex items-center gap-2 sm:gap-5">
                 {navigation.map((item) => (
@@ -284,10 +281,10 @@ export function Shell() {
           <main id="main" ref={main} tabIndex={-1} className="outline-none">
             {content}
           </main>
-          <footer className="bg-muted/40 text-foreground shadow-[var(--gui-divider-top-shadow)]">
+          <footer className="v3-foot text-foreground">
             <div className="mx-auto grid max-w-[1360px] gap-10 px-5 py-12 sm:grid-cols-2 lg:px-8">
               <div>
-                <p className="text-base font-semibold">DoRoboty.ai</p>
+                <Wordmark className="text-2xl" />
                 <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
                   Praca dla ludzi, którzy potrafią z AI zbudować coś wartościowego — nie tylko
                   wpisać je do CV.
@@ -305,9 +302,17 @@ export function Shell() {
                 </Link>
               </nav>
             </div>
-            <div className="px-5 py-4 text-xs text-muted-foreground shadow-[var(--gui-divider-top-shadow)] lg:px-8">
-              <div className="mx-auto max-w-[1360px]">
-                © {new Date().getFullYear()} DoRoboty.ai — od Superhero.tech
+            <div className="px-5 py-4 text-xs text-muted-foreground lg:px-8">
+              <div className="mx-auto grid max-w-[1360px] gap-1 v3-mono">
+                <span>
+                  Koncepcyjne demo. Dane są przykładowe i zostają tylko w tej przeglądarce; nic nie
+                  jest wysyłane.
+                </span>
+                <span>
+                  Match Score to ocena zgodności tekstów ogłoszenia, profilu i odpowiedzi. Nie jest
+                  prawdopodobieństwem zatrudnienia ani testem umiejętności.
+                </span>
+                <span>© {new Date().getFullYear()} DoRoboty.ai — od Superhero.tech</span>
               </div>
             </div>
           </footer>

@@ -24,18 +24,18 @@ FEATURES.md describes current behavior, not a roadmap. Update it in the same cha
 
 ## Required design system
 
-For every new or changed screen, use [Poster People project instructions](docs/design-system/README.md). Read that guide, [design.md](docs/design-system/agent-kit/design.md), [component API](docs/design-system/agent-kit/components/API.md), and the relevant [human reference](docs/design-system/agent-kit/reference/components.md) before choosing styles or layout. Read the [host implementation rules](docs/design-system/IMPLEMENTATION.md) and [application acceptance checklist](docs/design-system/VERIFICATION.md) as required companions. [GUI.md](GUI.md) is the short entry point. This is the required visual direction; the previous theme guidance has been removed.
+For every new or changed screen, use the **DoRoboty v3** visual system described in [docs/design-system/V3.md](docs/design-system/V3.md). Read it first: it defines the palette, type, glass surfaces, the still ring, motion limits and the content rules (Match Score is not a probability or a skills test; never show how it is computed). [GUI.md](GUI.md) is the short entry point.
 
-Use the complete local kit in docs/design-system/agent-kit as the source for typography, colors, radii, anatomy, responsive composition and states. Adapt it to this project's React/TypeScript/Vite and existing Base UI primitives. Keep the `render` API, hash routes, domain data and persistent local flows. Do not import the example controllers, fixtures, body reset or string renderer into product React code. Current application styles are implementation to adapt within the active task scope, not another approved visual target. Installing documentation does not itself convert the running UI.
+Poster People, the earlier direction, is no longer the visual target. Its kit in docs/design-system/agent-kit and the guides next to it (README, IMPLEMENTATION, HOST-COMPONENTS, RECORDS, STATUS, VERIFICATION) are kept as history and as a source of component anatomy: reuse their structure for cards, record sheets and the process timeline, not their colours, Geist Serif, pink or illustrations. Where they disagree with V3.md, V3.md wins.
 
-Run `npm run design-system:dev` for the reference catalog/listing/offer (port 8952) and `npm run design-system:check` for integrity and example checks. No extra package installation is needed for the kit. Use local bundled Geist Serif/illustration assets; no remote runtime dependencies. Keep the kit immutable and implement product changes in src/ and the host token layer. Follow the guide's desktop/mobile, long-content, keyboard/state and integration checks; the reference's verification report does not verify a new screen.
+Adapt v3 to this project's React/TypeScript/Vite stack and existing Base UI primitives. Keep the `render` API, hash routes, domain data and persistent local flows. Change colour, type and surfaces through the token layer (tokens.css, src/app/globals.css) and src/app/v3.css, which loads last. Use the bundled Inter Tight and Instrument Serif; no remote runtime dependencies. Do not add animated decoration: the home ring is deliberately still.
 
-## Standards
+`npm run design-system:check` verifies only the immutable Poster People kit; it does not verify v3 screens. Follow the desktop/mobile, long-content and keyboard/state checks in V3.md, and report what actually ran.
 
 - Code, comments and authored engineering documentation are English; end-user UI and canonical AIPH source wording are Polish.
 - Use npm, Node.js 24 and package-lock.json. No second package manager.
 - Features belong in src/features; src/components/ui contains shared Base UI primitives.
-- For UI changes follow GUI.md and docs/design-system/README.md; use the accepted Poster People design system with the existing Base UI components and render composition API. Do not restore the removed theme guides or require global design skills.
+- For UI changes follow GUI.md and docs/design-system/V3.md; use the DoRoboty v3 visual system with the existing Base UI components and render composition API. Do not restore the removed theme guides or require global design skills.
 - Use React Router hash routes.
 - Never log private free text or introduce secrets into the frontend.
 

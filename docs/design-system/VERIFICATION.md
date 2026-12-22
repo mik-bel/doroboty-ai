@@ -1,5 +1,7 @@
 # Poster People — application acceptance checklist
 
+> **Historical direction.** This guide describes the Poster People system the app used before the v3 redesign. The current visual direction is [DoRoboty v3](V3.md). Use this file for component anatomy and APIs; ignore its colours, Geist Serif, pink and illustrations. Where it disagrees with V3.md, V3.md wins.
+
 Use with [implementation rules](IMPLEMENTATION.md) and the [project guide](README.md). This checklist incorporates the implementation audits A01–A08/R01–R04 and the later process/application/interaction work. Read the [host catalog](HOST-COMPONENTS.md), [record APIs](RECORDS.md) and [status/open findings](STATUS.md) for current owners. It defines checks to execute; it does not claim any future screen has passed them.
 
 ## Evidence required before completion

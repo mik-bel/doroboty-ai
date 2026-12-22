@@ -1,5 +1,7 @@
 # Poster People — host implementation rules
 
+> **Historical direction.** This guide describes the Poster People system the app used before the v3 redesign. The current visual direction is [DoRoboty v3](V3.md). Use this file for component anatomy and APIs; ignore its colours, Geist Serif, pink and illustrations. Where it disagrees with V3.md, V3.md wins.
+
 Read with the [project guide](README.md), [host catalog](HOST-COMPONENTS.md), [current status](STATUS.md), immutable [component API](agent-kit/components/API.md) and [human reference](agent-kit/reference/components.md). These are project integration rules, not a replacement v1 kit or a new reference release. Use the [acceptance checklist](VERIFICATION.md) before claiming completion.
 
 ## Start from anatomy, then adapt

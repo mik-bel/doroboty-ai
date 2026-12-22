@@ -2,7 +2,7 @@
 .record-sheet {
   min-width: 0;
   padding: 24px 28px;
-  border: 1px solid var(--gui-text);
+  border: 1px solid var(--gui-edge);
   border-radius: 24px;
   background: white;
 }
@@ -135,7 +135,7 @@
   left: 0;
   width: 9px;
   height: 9px;
-  border: 1px solid var(--gui-text);
+  border: 1px solid var(--gui-edge);
   border-radius: 50%;
   background: var(--gui-text);
   content: "";
@@ -207,7 +207,7 @@
 .record-stage {
   padding: 3px 12px;
   border-radius: 18px;
-  background: #ffe0f7;
+  background: #e8e4ff;
 }
 .record-stage:focus {
   outline: 2px solid var(--gui-focus);

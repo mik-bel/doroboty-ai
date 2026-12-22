@@ -1,21 +1,19 @@
-# GUI — DoRoboty.ai Poster People
+# GUI — DoRoboty.ai v3
 
-The required visual direction for new and changed screens is the accepted **Poster People** design system. The project instructions are [docs/design-system/README.md](docs/design-system/README.md). Read them before UI work; they define how the standalone reference is adapted to this React/TypeScript/Vite application. The previous theme reference tree and skill requirements have been removed.
+The required visual direction for new and changed screens is **DoRoboty v3**. The project instructions are [docs/design-system/V3.md](docs/design-system/V3.md). Read them before UI work. Poster People, the earlier direction, is kept only as history and as a source of component anatomy.
 
-## Read and preview
+## Read first
 
-1. [Project integration guide](docs/design-system/README.md): authority, React/Base UI mapping, routes/state, assets and completion criteria.
-2. [Host implementation rules](docs/design-system/IMPLEMENTATION.md), [React component catalog](docs/design-system/HOST-COMPONENTS.md), [record/CV APIs](docs/design-system/RECORDS.md), [acceptance checklist](docs/design-system/VERIFICATION.md) and [status/open findings](docs/design-system/STATUS.md): reusable owners, actual contracts, URL/focus rules, breakpoint values and regression scenarios.
-3. [Agent entry point](docs/design-system/agent-kit/design.md): visual hierarchy, composition, exact standalone imports and extension boundaries.
-4. [Component API](docs/design-system/agent-kit/components/API.md) plus relevant [human reference](docs/design-system/agent-kit/reference/components.md): anatomy, variants, states and evidence.
-5. `npm run design-system:dev`: local catalog, full listing and offer on port 8952. `npm run design-system:check` checks the immutable kit. No global skill or extra installation is required.
+1. [V3.md](docs/design-system/V3.md): palette, type, glass surfaces, the still ring, motion limits, content rules and open items.
+2. For component structure and APIs (cards, record sheets, process timeline, filters, URL and focus rules) the older guides still apply, minus their colours, fonts and illustrations: [IMPLEMENTATION](docs/design-system/IMPLEMENTATION.md), [HOST-COMPONENTS](docs/design-system/HOST-COMPONENTS.md), [RECORDS](docs/design-system/RECORDS.md), [VERIFICATION](docs/design-system/VERIFICATION.md). If they disagree with V3.md, V3.md wins.
 
 ## Implement in this app
 
 - Preserve the requested scope, React/TypeScript/Vite, hash routes, Base UI's `render` composition, Zod/local data operations and current application workflows.
-- Use local Geist Serif Regular for headings, paper/white/ink/pink roles, source contours and radii, complete title wrapping and responsive listing/offer composition.
-- Adapt host tokens and existing primitives together. Do not paste the kit's global reset or vanilla controllers into React, substitute example data for product state, or create a parallel button/card library.
-- Keep docs/design-system/agent-kit unchanged as the reference; implement product UI in src/ and the host theme layer. Existing token names do not establish an alternative visual target.
-- Compare desktop/mobile evidence; test long content, missing salary/marks, keyboard focus, selection, dialogs and recovery. Run ./scripts/verify and report actual checks. The original kit report does not verify a new React screen.
+- Use Inter Tight for interface and headlines (weight 300 for headlines) and Instrument Serif italic for one accent phrase per headline and for the logo. Colours are the v3 tokens: pale wash background, ink, violet action, glass surfaces with a soft violet edge.
+- Change tokens and existing primitives together (tokens.css, src/app/globals.css, src/app/v3.css). Do not paste a global reset into React, substitute example data for product state, or create a parallel button/card library.
+- Keep motion to a minimum: no animated decoration, no card tilt. Respect `prefers-reduced-motion`.
+- Never show Match Score as a probability or explain how it is computed. Keep the concept-demo and Match Score lines in the footer.
+- Compare desktop and 390px; test long content, missing salary, keyboard focus, selection, dialogs and recovery. Run ./scripts/verify and report actual checks.
 
-The running application has a host adaptation; current code still requires comparison with the source on each UI task. Follow the implementation map rather than creating parallel controls. Keep Search outside mobile filters, preserve copied section URLs under HashRouter, manage focus after chip removal, reuse outlined surfaces and compare full action type roles plus one contour. Record actual evidence and partial findings; preserve old audit artifacts in separate task-specific directories.
+`npm run design-system:check` verifies only the old Poster People kit and does not cover v3 screens.

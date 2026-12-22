@@ -10,3 +10,11 @@ export function BrandMark({ className = "" }: { className?: string }) {
     </span>
   );
 }
+
+export function Wordmark({ className = "" }: { className?: string }) {
+  return (
+    <span className={`v3-logo ${className}`}>
+      DoRoboty<span className="v3-logo-ai">.ai</span>
+    </span>
+  );
+}

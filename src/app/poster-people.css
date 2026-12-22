@@ -45,7 +45,7 @@ textarea:focus-visible {
   letter-spacing: -1.2px;
 }
 .brand-mark {
-  border: 1px solid var(--foreground);
+  border: 1px solid var(--gui-edge);
   border-radius: 10px;
 }
 header:has([aria-label="Główna nawigacja"]) {
@@ -89,19 +89,21 @@ footer {
 .metric-card,
 .visitors-card,
 .success-panel {
-  border-radius: 24px;
-  background: #fff;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 48px rgba(91, 75, 255, 0.1);
 }
 .prototype-panel h2 {
   margin-bottom: 12px;
 }
 .prototype-form {
   padding: 28px;
-  background: #fff;
-  border: 1px solid var(--foreground);
-  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 28px;
   width: 100%;
-  box-shadow: none;
+  box-shadow: 0 12px 48px rgba(91, 75, 255, 0.1);
 }
 .prototype-panel .prototype-form {
   padding: 0;
@@ -115,8 +117,8 @@ footer {
   font-weight: 600;
 }
 .prototype-notice {
-  background: #ffe0f7;
-  border: 1px solid var(--foreground);
+  background: #e8e4ff;
+  border: 1px solid var(--gui-edge);
   border-radius: 18px;
   line-height: 1.6;
 }
@@ -126,18 +128,19 @@ footer {
 }
 .nav-active,
 .nav-active:hover {
-  background: #181818;
+  background: #5b4bff;
   color: #fff;
 }
 .sidebar,
 .topbar {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
 }
 .workspace-label {
   padding-block: 24px;
 }
 .workspace-avatar {
-  background: #ffe0f7;
+  background: #e8e4ff;
   border-radius: 10px;
   flex-shrink: 0;
 }
@@ -155,7 +158,7 @@ footer {
   font-size: 52px;
 }
 .native-select {
-  border: 1px solid var(--foreground);
+  border: 1px solid var(--gui-edge);
 }
 [data-slot="select-trigger"] {
   box-shadow: var(--gui-edge-shadow);
@@ -165,12 +168,12 @@ footer {
   box-shadow: var(--gui-edge-shadow);
 }
 [data-slot="badge"] {
-  box-shadow: inset 0 0 0 1px #d8d5d1;
+  box-shadow: inset 0 0 0 1px rgba(91, 75, 255, 0.2);
   white-space: normal;
 }
 [data-slot="dialog-content"],
 [data-slot="alert-dialog-content"] {
-  border: 1px solid #181818;
+  border: 1px solid rgba(255, 255, 255, 0.85);
 }
 @media (max-width: 1100px) {
   .home-intro h1 {

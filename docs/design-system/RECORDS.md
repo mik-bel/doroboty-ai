@@ -1,5 +1,7 @@
 # Record sheets and process timelines — host components
 
+> **Historical direction.** This guide describes the Poster People system the app used before the v3 redesign. The current visual direction is [DoRoboty v3](V3.md). Use this file for component anatomy and APIs; ignore its colours, Geist Serif, pink and illustrations. Where it disagrees with V3.md, V3.md wins.
+
 These components implement the shared employer and candidate process-view composition. See the [host catalog](HOST-COMPONENTS.md) for return links, application preview, hover and motion, and [status](STATUS.md) for unresolved findings. They extend the React host using Poster People typography, paper/white/ink/pink, existing controls and the r24 outlined reading surface. They are not a new release of the immutable v1 reference.
 
 ## RecordSheet

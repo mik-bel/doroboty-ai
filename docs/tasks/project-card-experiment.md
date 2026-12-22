@@ -34,4 +34,4 @@ Decided by Mikita (2026-12-20):
 5. Karolina: both candidates listed; Marek's card shows "Brak odpowiedzi" for empty fields, no key or variant text; verdict "działało" (deliberately wrong); stages reviewed → invited → first conversation → rejected. Anna: verdict changed "nie wiem" → "działało" (saved), stages through to "Kolejny etap"; screenshot shows card above the answer and the verdict block.
 6. After a full page reload: modes persisted; E1 table A 1/1 continued (100%), B 5 apps (4 from earlier manual tests), 1 conversation, 0 continued; E3 table 3 cards, 2 complete, 2 with a number, 2 of 3 verdicts correct. Counts match the stored applications. Both export buttons enabled.
 7. Marek's own record shows the card and final status, no verdict and no variant.
-Console: only the existing "Importuj dane" Base UI warning. Not checked in this run: keyboard-only use, mobile for the new job (mobile checked earlier for the same screens), Playwright.
+   Console: only the existing "Importuj dane" Base UI warning. Not checked in this run: keyboard-only use, mobile for the new job (mobile checked earlier for the same screens), Playwright.
